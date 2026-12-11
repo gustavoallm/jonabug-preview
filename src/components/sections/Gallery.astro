@@ -1,0 +1,25 @@
+---
+import { sectionId, type Section } from '../../lib/sections';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const id = sectionId(section);
+const { title } = section;
+---
+
+<section class="box" id={id}>
+  <h2>{title}</h2>
+  <div class="gallery">
+    {
+      (section.photos ?? []).map((photo: { src: string; caption: string }) => (
+        <figure class="polaroid">
+          <img src={photo.src} alt={photo.caption} loading="lazy" />
+          <figcaption>{photo.caption}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>

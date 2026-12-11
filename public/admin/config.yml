@@ -1,0 +1,149 @@
+# Painel da jonabug (Sveltia CMS)
+# Local: npm run dev -> http://localhost:4321/admin/ -> "Work with Local Repository" -> escolher a pasta do projeto.
+# Produção (V1): trocar o repo abaixo pelo repositório real e configurar o login do GitHub.
+backend:
+  name: github
+  repo: gustavoallm/jonabug-preview
+  branch: main
+
+media_folder: public/img
+public_folder: /img
+
+collections:
+  - name: posts
+    label: posts do blog
+    label_singular: post
+    folder: src/posts
+    create: true
+    slug: '{{slug}}'
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
+    summary: '{{date}} · {{title}}'
+    fields:
+      - { name: title, label: título }
+      - { name: date, label: data, widget: datetime, type: date, picker_utc: true, default: '{{now}}' }
+      - name: section
+        label: seção
+        widget: select
+        options: [diário de turnê, lançamentos, imprensa, bastidores]
+      - { name: cover, label: capa, widget: image }
+      - { name: excerpt, label: resumo (aparece na lista), widget: text }
+      - { name: body, label: texto, widget: markdown }
+
+  - name: site
+    label: página inicial
+    files:
+      - name: home
+        label: seções e visual da home
+        file: src/data/site.json
+        format: json
+        fields:
+          - { name: title, label: nome da banda }
+          - { name: welcome, label: frase de boas-vindas }
+          - name: skin
+            label: visual padrão
+            widget: select
+            options:
+              - { label: três tigres (vermelho e preto), value: tigres }
+              - { label: torpor (azul), value: torpor }
+              - { label: xerox (preto e branco), value: xerox }
+          - name: marquee
+            label: avisos do letreiro
+            widget: list
+            collapsed: true
+            field: { name: text, label: aviso }
+          - name: sections
+            label: seções (arraste para reordenar)
+            label_singular: seção
+            widget: list
+            collapsed: true
+            summary: '{{fields.title}}'
+            types:
+              - name: posts
+                label: novidades (lista de posts)
+                fields:
+                  - { name: title, label: título }
+                  - { name: menu, label: nome no menu, required: false }
+              - name: shows
+                label: shows
+                fields:
+                  - { name: title, label: título }
+                  - { name: menu, label: nome no menu, required: false }
+                  - { name: tour, label: nome da turnê, required: false }
+                  - { name: poster, label: cartaz, widget: image, required: false }
+                  - name: dates
+                    label: datas
+                    label_singular: data
+                    widget: list
+                    summary: '{{fields.date}} · {{fields.city}}'
+                    fields:
+                      - { name: date, label: data, widget: datetime, type: date, picker_utc: true }
+                      - { name: city, label: cidade }
+                      - { name: venue, label: casa de show }
+              - name: music
+                label: música (players e clipes)
+                fields:
+                  - { name: title, label: título }
+                  - { name: menu, label: nome no menu, required: false }
+                  - name: releases
+                    label: lançamentos (player do bandcamp)
+                    label_singular: lançamento
+                    widget: list
+                    summary: '{{fields.title}} ({{fields.year}})'
+                    fields:
+                      - { name: title, label: título }
+                      - { name: kind, label: tipo, widget: select, options: [álbum, ep, single] }
+                      - { name: year, label: ano, widget: number, value_type: int }
+                      - { name: bandcamp, label: id do álbum no bandcamp, hint: 'no bandcamp: share/embed, o número depois de album=' }
+                      - { name: href, label: link do bandcamp }
+                  - name: videos
+                    label: clipes do youtube
+                    label_singular: clipe
+                    widget: list
+                    summary: '{{fields.title}}'
+                    fields:
+                      - { name: id, label: código do vídeo, hint: 'o que vem depois de watch?v= no link do youtube' }
+                      - { name: title, label: legenda }
+                  - { name: spotifyArtist, label: id do artista no spotify, required: false }
+              - name: gallery
+                label: galeria de fotos
+                fields:
+                  - { name: title, label: título }
+                  - { name: menu, label: nome no menu, required: false }
+                  - name: photos
+                    label: fotos
+                    label_singular: foto
+                    widget: list
+                    summary: '{{fields.caption}}'
+                    thumbnail: src
+                    fields:
+                      - { name: src, label: foto, widget: image }
+                      - { name: caption, label: legenda, required: false }
+              - name: about
+                label: sobre a banda
+                fields:
+                  - { name: title, label: título }
+                  - { name: menu, label: nome no menu, required: false }
+                  - { name: image, label: foto, widget: image, required: false }
+                  - { name: text, label: texto (linha em branco separa parágrafos), widget: text }
+              - name: text
+                label: texto livre
+                fields:
+                  - { name: title, label: título }
+                  - { name: menu, label: nome no menu, required: false }
+                  - { name: image, label: imagem, widget: image, required: false }
+                  - { name: text, label: texto (linha em branco separa parágrafos), widget: text }
+              - name: links
+                label: links (botões)
+                fields:
+                  - { name: title, label: título }
+                  - { name: menu, label: nome no menu, required: false }
+                  - name: links
+                    label: botões
+                    label_singular: botão
+                    widget: list
+                    summary: '{{fields.label}}'
+                    fields:
+                      - { name: label, label: texto do botão }
+                      - { name: href, label: link }

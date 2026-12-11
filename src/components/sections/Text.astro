@@ -1,0 +1,16 @@
+---
+import { paragraphs, sectionId, type Section } from '../../lib/sections';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const id = sectionId(section);
+---
+
+<section class="box" id={id}>
+  <h2>{section.title}</h2>
+  {section.image && <img class="text-image" src={section.image} alt="" loading="lazy" />}
+  {paragraphs(section.text).map((p) => <p>{p}</p>)}
+</section>

@@ -1,0 +1,108 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+import { sectionId, type Section } from '../lib/sections';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = 'jonabug: shoegaze, indie rock e grunge do interior de são paulo.' } = Astro.props;
+const pageTitle = title ? `${title} · ${site.title}` : `${site.title} ★ site oficial`;
+const nav = (site.sections as Section[]).map((s) => ({ id: sectionId(s), label: s.menu || s.title }));
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/img/banda-ceu.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    <script is:inline define:vars={{ defaultSkin: site.skin }}>
+      document.documentElement.dataset.skin = localStorage.getItem('jb-skin') || defaultSkin;
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="box header">
+        <div class="welcome">
+          <span class="spin" aria-hidden="true">★</span>
+          <span>{site.welcome}</span>
+          <span class="spin reverse" aria-hidden="true">★</span>
+        </div>
+
+        <a href="/" class="logo" aria-label="jonabug, página inicial">
+          <span class="logo-stars" aria-hidden="true">★<br />★<br />★<br />★<br />★</span>
+          <span class="logo-word">j<span class="logo-star">★</span>nabug</span>
+          <span class="logo-stars" aria-hidden="true">★<br />★<br />★<br />★<br />★</span>
+        </a>
+
+        <nav class="nav" aria-label="seções">
+          {nav.map((item) => <a class="btn" href={`/#${item.id}`}>{item.label}</a>)}
+        </nav>
+
+        <div class="marquee" aria-label="avisos">
+          <div class="marquee-track">
+            {[...site.marquee, ...site.marquee].map((m) => <span>★ {m} </span>)}
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="box footer">
+        <p>obrigado por visitar nosso site :~)</p>
+        <p class="counter" title="contador de visitas">
+          você é o visitante nº
+          <span class="digits">{'000417'.split('').map((d) => <span>{d}</span>)}</span>
+        </p>
+        <div class="skins" role="group" aria-label="escolha o visual do site">
+          <span>escolha seu layout:</span>
+          <button type="button" data-skin="tigres">três tigres</button>
+          <button type="button" data-skin="torpor">torpor</button>
+          <button type="button" data-skin="xerox">xerox</button>
+        </div>
+        <p class="small">melhor visualizado em 800×600 · © 2026 jonabug · feito no interior de sp</p>
+        <p class="small demo">protótipo de demonstração · conteúdo montado a partir do instagram da banda · por stakem web systems</p>
+      </footer>
+    </div>
+
+    <script>
+      document.querySelectorAll<HTMLButtonElement>('[data-skin]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const skin = btn.dataset.skin!;
+          document.documentElement.dataset.skin = skin;
+          localStorage.setItem('jb-skin', skin);
+        });
+      });
+
+      // rastro de estrelas no cursor: só desktop e sem "reduzir movimento"
+      const fine = matchMedia('(pointer: fine)').matches;
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (fine && !calm) {
+        let last = 0;
+        addEventListener('mousemove', (e) => {
+          const now = performance.now();
+          if (now - last < 45) return;
+          last = now;
+          const star = document.createElement('span');
+          star.className = 'trail';
+          star.textContent = '★';
+          star.style.left = `${e.clientX}px`;
+          star.style.top = `${e.clientY}px`;
+          document.body.appendChild(star);
+          setTimeout(() => star.remove(), 700);
+        });
+      }
+    </script>
+  </body>
+</html>

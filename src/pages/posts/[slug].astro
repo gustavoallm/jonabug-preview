@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, formatDate } from '../../lib/posts';
+
+export function getStaticPaths() {
+  return getPosts().map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = post;
+---
+
+<Base title={post.title} description={post.excerpt}>
+  <article class="box">
+    <p class="meta">
+      <a href="/#novidades">« voltar</a> · {formatDate(post.date)} · <span class="tag">{post.section}</span>
+    </p>
+    <h1 style="font-size:2.6rem;margin:8px 0 18px">{post.title}</h1>
+    {post.cover && <img class="post-cover" src={post.cover} alt="" />}
+    <div class="post-body">
+      <Content />
+    </div>
+  </article>
+</Base>

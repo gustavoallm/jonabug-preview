@@ -1,0 +1,39 @@
+---
+import { sectionId, type Section } from '../../lib/sections';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const id = sectionId(section);
+const { title } = section;
+const { tour, poster, dates = [] } = section;
+const months = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const today = new Date().toISOString().slice(0, 10);
+const nextDate = dates.find((d: { date: string }) => d.date >= today)?.date;
+const label = (iso: string) => `${iso.slice(8, 10)} ${months[Number(iso.slice(5, 7)) - 1]}`;
+---
+
+<section class="box" id={id}>
+  <h2>{title}</h2>
+  <div class="shows">
+    <div>
+      {tour && <p><b>{tour}</b></p>}
+      <ul class="dates">
+        {
+          dates.map((d: { date: string; city: string; venue: string }) => (
+            <li class={d.date < today ? 'past' : d.date === nextDate ? 'next' : ''}>
+              <span>{label(d.date)}</span>
+              <span>{d.city}</span>
+              <span class="dots" />
+              <span>{d.venue}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="small">datas riscadas já rolaram. a próxima está em destaque ★</p>
+    </div>
+    {poster && <img src={poster} alt="cartaz da turnê" loading="lazy" />}
+  </div>
+</section>

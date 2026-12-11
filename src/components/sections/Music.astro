@@ -1,0 +1,61 @@
+---
+import { sectionId, type Section } from '../../lib/sections';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const id = sectionId(section);
+const { title } = section;
+const { spotifyArtist, releases = [], videos = [] } = section;
+const bandcampPlayer = (album: string) =>
+  `https://bandcamp.com/EmbeddedPlayer/album=${album}/size=large/bgcol=ffffff/linkcol=e3101b/tracklist=false/artwork=small/transparent=true/`;
+---
+
+<section class="box" id={id}>
+  <h2>{title}</h2>
+
+  {releases.length > 0 && <h3 class="sub">ouça inteiro aqui ★</h3>}
+  <div class="players">
+    {
+      releases.map((r: { title: string; kind: string; year: number; bandcamp: string; href: string }) => (
+        <div class="player">
+          <p class="meta">
+            <b>{r.title}</b> · {r.kind} · {r.year}
+          </p>
+          <iframe title={`${r.title} no bandcamp`} src={bandcampPlayer(r.bandcamp)} loading="lazy" seamless>
+            <a href={r.href}>{r.title}</a>
+          </iframe>
+        </div>
+      ))
+    }
+  </div>
+
+  {videos.length > 0 && <h3 class="sub">clipes</h3>}
+  <div class="videos">
+    {
+      videos.map((v: { id: string; title: string }) => (
+        <figure class="video">
+          <iframe
+            title={v.title}
+            src={`https://www.youtube-nocookie.com/embed/${v.id}`}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+          <figcaption>{v.title}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+
+  {spotifyArtist && <h3 class="sub">no spotify</h3>}
+  {spotifyArtist && <iframe
+    title="jonabug no spotify"
+    src={`https://open.spotify.com/embed/artist/${spotifyArtist}?utm_source=generator&theme=0`}
+    width="100%"
+    height="80"
+    class="spotify"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy"></iframe>}
+</section>

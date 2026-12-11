@@ -1,0 +1,216 @@
+{
+  "title": "jonabug",
+  "welcome": "bem-vindo ao nosso site :~)",
+  "skin": "tigres",
+  "marquee": [
+    "torpor (2026) já está em todas as plataformas",
+    "+um tour 2ª edição com zander & sugar kane",
+    "obrigado lollapalooza brasil 2026 <3",
+    "três tigres tristes em vinil"
+  ],
+  "sections": [
+    {
+      "type": "posts",
+      "title": "novidades",
+      "menu": "novidades"
+    },
+    {
+      "type": "shows",
+      "title": "próximos shows",
+      "menu": "shows",
+      "tour": "+um tour 2ª edição · zander & sugar kane + jonabug (turnê torpor)",
+      "poster": "/img/tour-poster.jpg",
+      "dates": [
+        {
+          "date": "2026-11-07",
+          "city": "goiânia",
+          "venue": "zona pub"
+        },
+        {
+          "date": "2026-11-08",
+          "city": "brasília",
+          "venue": "infinu"
+        },
+        {
+          "date": "2026-12-04",
+          "city": "londrina",
+          "venue": "rochas"
+        },
+        {
+          "date": "2026-12-05",
+          "city": "cascavel",
+          "venue": "adega nostravamus"
+        },
+        {
+          "date": "2026-12-06",
+          "city": "maringá",
+          "venue": "tribos"
+        },
+        {
+          "date": "2027-01-16",
+          "city": "são paulo",
+          "venue": "hangar 110"
+        },
+        {
+          "date": "2027-01-22",
+          "city": "curitiba",
+          "venue": "basement cult"
+        },
+        {
+          "date": "2027-01-23",
+          "city": "florianópolis",
+          "venue": "célula cult"
+        },
+        {
+          "date": "2027-01-24",
+          "city": "porto alegre",
+          "venue": "caos"
+        }
+      ]
+    },
+    {
+      "type": "music",
+      "title": "música",
+      "menu": "música",
+      "spotifyArtist": "39oR9mdvboPUCIedm0GohS",
+      "releases": [
+        {
+          "title": "torpor",
+          "kind": "ep",
+          "year": 2026,
+          "bandcamp": "2568475171",
+          "href": "https://jonabug.bandcamp.com/album/torpor"
+        },
+        {
+          "title": "três tigres tristes",
+          "kind": "álbum",
+          "year": 2025,
+          "bandcamp": "2344970394",
+          "href": "https://jonabug.bandcamp.com/album/tr-s-tigres-tristes"
+        },
+        {
+          "title": "big ego, no self esteem",
+          "kind": "ep",
+          "year": 2023,
+          "bandcamp": "4199472454",
+          "href": "https://jonabug.bandcamp.com/album/big-ego-no-self-esteem"
+        }
+      ],
+      "videos": [
+        {
+          "id": "cgVDuXzDPlY",
+          "title": "three dead flowers (clipe oficial)"
+        },
+        {
+          "id": "wf1klnPAlQA",
+          "title": "look at me (clipe oficial)"
+        },
+        {
+          "id": "hpwpJ9WJz8E",
+          "title": "blood of my blood"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "fotos",
+      "menu": "fotos",
+      "photos": [
+        {
+          "src": "/img/lolla-vocal.jpg",
+          "caption": "lolla 2026"
+        },
+        {
+          "src": "/img/ao-vivo-vermelho.jpg",
+          "caption": "ao vivo"
+        },
+        {
+          "src": "/img/torpor-azul.jpg",
+          "caption": "torpor"
+        },
+        {
+          "src": "/img/pulo.jpg",
+          "caption": "pulo!!"
+        },
+        {
+          "src": "/img/mascaras.jpg",
+          "caption": "três tigres tristes"
+        },
+        {
+          "src": "/img/baixo.jpg",
+          "caption": "dennis"
+        },
+        {
+          "src": "/img/mosh.jpg",
+          "caption": "vocês <3"
+        },
+        {
+          "src": "/img/banda-branco.jpg",
+          "caption": "a banda"
+        },
+        {
+          "src": "/img/torpor-agua.jpg",
+          "caption": "torpor"
+        },
+        {
+          "src": "/img/lolla-guitarra.jpg",
+          "caption": "marília"
+        },
+        {
+          "src": "/img/show-roxo.jpg",
+          "caption": "estrada"
+        },
+        {
+          "src": "/img/tres-tigres-loja.jpg",
+          "caption": "vinil na loja"
+        }
+      ]
+    },
+    {
+      "type": "about",
+      "title": "quem é jonabug?",
+      "menu": "sobre",
+      "image": "/img/banda-ceu.jpg",
+      "text": "formada no interior de são paulo, jonabug é marília jonas (vocal e guitarra), dennis felipe (baixo e vocal), samuel berardo (bateria) e thales leite (guitarra). a banda está na ativa desde 2023 abrindo caminho na cena do rock independente.\n\na sonoridade transita entre o shoegaze, o indie rock e o grunge, equilibrando o trabalho duplo de guitarras com vocais melancólicos e marcantes.\n\nescrevendo tanto em inglês quanto em português, a discografia começou com o ep \"big ego, no self esteem\" (2023) e se consolidou com o álbum \"três tigres tristes\" (2025). o trabalho recente levou o som feito no interior direto para o palco do lollapalooza brasil 2026, abrindo caminho para o ep \"torpor\" (2026)."
+    },
+    {
+      "type": "links",
+      "title": "links",
+      "menu": "links",
+      "links": [
+        {
+          "label": "spotify",
+          "href": "https://open.spotify.com/artist/39oR9mdvboPUCIedm0GohS"
+        },
+        {
+          "label": "apple music",
+          "href": "https://music.apple.com/us/artist/jonabug/1697044846"
+        },
+        {
+          "label": "bandcamp",
+          "href": "https://jonabug.bandcamp.com/"
+        },
+        {
+          "label": "youtube",
+          "href": "https://www.youtube.com/channel/UCRny4dOlJlr7VgNMhIPdqsw"
+        },
+        {
+          "label": "instagram",
+          "href": "https://www.instagram.com/jonabug_"
+        },
+        {
+          "label": "merch",
+          "href": "https://loja.maisumhits.com.br/jonabug/"
+        },
+        {
+          "label": "vinil",
+          "href": "https://midwestdiscos.com.br/search/?q=jonabug"
+        },
+        {
+          "label": "contato",
+          "href": "https://api.whatsapp.com/send?phone=5514998826062&text="
+        }
+      ]
+    }
+  ]
+}

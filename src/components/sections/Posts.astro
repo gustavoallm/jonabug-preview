@@ -1,0 +1,56 @@
+---
+import { getPosts, formatDate } from '../../lib/posts';
+
+import { sectionId, type Section } from '../../lib/sections';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const id = sectionId(section);
+const { title } = section;
+const posts = getPosts();
+const sections = [...new Set(posts.map((p) => p.section))];
+---
+
+<section class="box" id={id}>
+  <h2>{title}</h2>
+  <div class="tabs" role="group" aria-label="filtrar por seção">
+    <button type="button" class="btn" data-filter="" aria-pressed="true">tudo</button>
+    {sections.map((s) => <button type="button" class="btn" data-filter={s} aria-pressed="false">{s}</button>)}
+  </div>
+  <div class="post-list">
+    {
+      posts.map((post) => (
+        <article class="post-card" data-section={post.section}>
+          <a href={`/posts/${post.slug}/`}>
+            <img src={post.cover} alt="" loading="lazy" />
+          </a>
+          <div>
+            <p class="meta">
+              {formatDate(post.date)} · <span class="tag">{post.section}</span>
+            </p>
+            <h3>
+              <a href={`/posts/${post.slug}/`}>{post.title}</a>
+            </h3>
+            <p>{post.excerpt}</p>
+            <a href={`/posts/${post.slug}/`}>ler mais »</a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      document.querySelectorAll<HTMLElement>('.post-card').forEach((card) => {
+        card.hidden = Boolean(filter) && card.dataset.section !== filter;
+      });
+    });
+  });
+</script>

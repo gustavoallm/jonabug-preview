@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import Posts from '../components/sections/Posts.astro';
+import Shows from '../components/sections/Shows.astro';
+import Music from '../components/sections/Music.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import About from '../components/sections/About.astro';
+import Links from '../components/sections/Links.astro';
+import Text from '../components/sections/Text.astro';
+import type { Section } from '../lib/sections';
+
+// ordem, lista e conteúdo das seções vêm do site.json, editado pelo painel (/admin)
+const components = { posts: Posts, shows: Shows, music: Music, gallery: Gallery, about: About, links: Links, text: Text };
+const sections = site.sections as Section[];
+---
+
+<Base>
+  {
+    sections.map((section) => {
+      const Component = components[section.type as keyof typeof components];
+      return Component ? <Component section={section} /> : null;
+    })
+  }
+</Base>
